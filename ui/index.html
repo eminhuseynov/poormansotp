@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poor man's OTP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Poor man's OTP</h1>
+    <p class="sub">TOTP seeds sealed by a plain FIDO2 key</p>
+  </header>
+
+  <main>
+    <!-- Locked -->
+    <section id="locked" class="panel">
+      <form id="unlock-form" autocomplete="off">
+        <label for="pin">Key PIN</label>
+        <div class="row">
+          <input id="pin" type="password" inputmode="text" autocomplete="off" spellcheck="false" required>
+          <button type="submit" class="primary">Unlock</button>
+        </div>
+      </form>
+      <div id="create-box" class="callout" hidden>
+        <p>No vault on this key yet. Create one? This adds one passkey slot
+          (rpId <code>poormans-otp</code>) and needs a touch.</p>
+        <button id="create-btn" class="primary">Create vault on this key</button>
+      </div>
+    </section>
+
+    <!-- Unlocked -->
+    <section id="unlocked" hidden>
+      <ul id="accounts"></ul>
+      <p id="empty" class="muted" hidden>No accounts yet. Add one below.</p>
+
+      <details id="add-box" class="panel">
+        <summary>Add account</summary>
+        <form id="add-form" autocomplete="off">
+          <label for="label">Label</label>
+          <input id="label" type="text" placeholder="Issuer:account (optional with a URI)" spellcheck="false">
+          <label for="secret">Secret or otpauth:// URI</label>
+          <div class="row">
+            <input id="secret" type="password" placeholder="Paste base32 secret or URI" spellcheck="false" required>
+            <button type="button" id="reveal" class="ghost" title="Show / hide">Show</button>
+          </div>
+          <button type="submit" class="primary wide">Add</button>
+        </form>
+      </details>
+
+      <div class="actions">
+        <span id="dirty" class="dirty" hidden>Unsaved changes</span>
+        <button id="save-btn" class="primary" disabled>Save to key</button>
+        <button id="lock-btn" class="ghost">Lock</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="status" role="status" aria-live="polite"></footer>
+
+  <div id="busy" class="busy" hidden>
+    <div class="busy-card">
+      <div class="pulse"></div>
+      <p id="busy-text">Touch your key…</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
